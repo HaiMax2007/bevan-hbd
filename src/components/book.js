@@ -55,7 +55,7 @@ export function createBook(pages) {
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
   prevBtn.className = 'book__nav book__nav--prev';
-  prevBtn.innerHTML = `${ICON_CHEVRON_LEFT}<span>Previous</span>`;
+  prevBtn.innerHTML = `<span class="book__nav-icon">${ICON_CHEVRON_LEFT}</span><span class="book__nav-label">Previous</span>`;
   prevBtn.setAttribute('aria-label', 'Previous page');
 
   const nextBtn = document.createElement('button');
@@ -67,6 +67,7 @@ export function createBook(pages) {
   nextHint.className = 'book__nav-hint';
 
   const nextIcon = document.createElement('span');
+  nextIcon.className = 'book__nav-icon';
   nextIcon.innerHTML = ICON_CHEVRON_RIGHT;
   nextBtn.append(nextHint, nextIcon);
 
@@ -92,6 +93,21 @@ export function createBook(pages) {
   chrome.append(prevBtn, progress.element, nextBtn);
   shell.append(chrome, toc.element);
 
+  // ---------- Swipe hint (mobile only, see layout.css) ----------
+  // A brief toast over the page card itself, not more bottom chrome — so
+  // it never competes with the nav row or the music toggle for space.
+
+  const swipeHint = document.createElement('p');
+  swipeHint.className = 'book__swipe-hint';
+  swipeHint.innerHTML = '<span class="book__swipe-hint-icon" aria-hidden="true">↔</span> Swipe to turn the page';
+  viewport.appendChild(swipeHint);
+  let swipeHintTimer = null;
+
+  function dismissSwipeHint() {
+    swipeHint.classList.remove('is-visible');
+    clearTimeout(swipeHintTimer);
+  }
+
   // ---------- Navigation core ----------
 
   function updateChrome() {
@@ -107,6 +123,7 @@ export function createBook(pages) {
   function goTo(index) {
     if (index < 0 || index >= total || index === activeIndex) return;
 
+    dismissSwipeHint();
     const forward = index > activeIndex;
     const outgoing = pages[activeIndex].element;
     const incoming = pages[index].element;
@@ -174,6 +191,8 @@ export function createBook(pages) {
       began = true;
       playPageReveal(pages[0].element);
       pages[0].onActivate?.();
+      swipeHint.classList.add('is-visible');
+      swipeHintTimer = setTimeout(dismissSwipeHint, 3400);
     },
   };
 }

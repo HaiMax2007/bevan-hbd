@@ -77,6 +77,16 @@
   }
 }
 
+@keyframes swipeHintNudge {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
 /* Scroll-reveal: elements start hidden, .in-view triggers the animation */
 .reveal {
   opacity: 0;

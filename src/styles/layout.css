@@ -286,6 +286,46 @@
   perspective: 2400px;
 }
 
+/* A brief toast over the page card itself (mobile only), pointing out
+   swipe as a way to turn pages — not another row of bottom chrome, so it
+   never has to compete with the nav row or the music toggle for space. */
+.book__swipe-hint {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .book__swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-md);
+    transform: translateX(-50%) translateY(6px);
+    z-index: 6;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(74, 55, 64, 0.78);
+    color: var(--color-white);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-medium) var(--ease-soft), transform var(--duration-medium) var(--ease-soft);
+  }
+
+  .book__swipe-hint.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .book__swipe-hint-icon {
+    display: inline-block;
+    animation: swipeHintNudge 1.6s ease-in-out infinite;
+  }
+}
+
 /* ---------- Page-turn chrome ---------- */
 
 .book__chrome {
@@ -341,8 +381,15 @@
   white-space: nowrap;
 }
 
+.book__nav-icon {
+  display: inline-flex;
+}
+
 @media (max-width: 640px) {
-  .book__nav span {
+  /* Hide the text labels only — .book__nav-icon (the chevron) must stay,
+     it's the only thing left indicating direction on a small screen. */
+  .book__nav-label,
+  .book__nav-hint {
     display: none;
   }
   .book__nav {
