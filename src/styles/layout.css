@@ -1014,6 +1014,15 @@
   fill: var(--color-accent);
 }
 
+@media (max-width: 640px) {
+  /* The page-turn chrome becomes a single centered row on mobile (see
+     .book__chrome) and can reach close to the right edge — lift the music
+     toggle above it so the two never overlap. */
+  .music-toggle {
+    bottom: calc(var(--space-md) + 3.4rem);
+  }
+}
+
 /* ---------- Particles ---------- */
 
 .particles-layer {
