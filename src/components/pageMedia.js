@@ -1,6 +1,6 @@
 /**
- * Renders a single photo or video for a story section, in one of three
- * distinct layouts so consecutive sections don't all look the same:
+ * Renders a single photo or video for a chapter, in one of three distinct
+ * layouts so consecutive chapters don't all look the same:
  *
  * - 'portrait'  — round framed medallion, like a locket photo
  * - 'cinematic' — one large full-width frame
@@ -15,7 +15,7 @@
  * @param {string} media.alt
  * @param {'portrait'|'cinematic'|'tilted'} [media.style]
  */
-export function createSectionMedia(media) {
+export function createPageMedia(media) {
   if (!media) return null;
   const { type, src, alt, style = 'cinematic' } = media;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +42,7 @@ export function createSectionMedia(media) {
 
   if (style === 'tilted') {
     const figure = document.createElement('figure');
-    figure.className = 'section__media section__media--tilted';
+    figure.className = 'page__media page__media--tilted';
     figure.appendChild(el);
     const caption = document.createElement('figcaption');
     caption.textContent = alt;
@@ -51,7 +51,7 @@ export function createSectionMedia(media) {
   }
 
   const wrapper = document.createElement('div');
-  wrapper.className = `section__media section__media--${style}`;
+  wrapper.className = `page__media page__media--${style}`;
   wrapper.appendChild(el);
   return wrapper;
 }

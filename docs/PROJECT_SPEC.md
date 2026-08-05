@@ -1,301 +1,482 @@
-# Birthday Website Project Specification
-
-## Project Overview
-
-Build a single-page interactive birthday website dedicated to **Bevan Fabian**.
-
-The purpose of this website is to tell a heartfelt story that slowly builds emotion until the final birthday message. Think of it as a digital love letter with storytelling, smooth animations, relaxing music, and a warm atmosphere.
-
-The website should feel elegant, soft, romantic, and memorable.
-
-Do NOT add unnecessary features outside this specification.
+# PROJECT SPECIFICATION
+## Interactive Digital Birthday Story Book
 
 ---
 
-# Dedication
+# Project Overview
 
-This website is a birthday gift created by **Naila Hasna Diwandita** for her beloved boyfriend, **Bevan Fabian**.
+Build a premium interactive digital storybook dedicated to **Bevan Fabian** as a birthday gift from **Naila Hasna Diwandita**.
 
-The storytelling, atmosphere, and overall experience should reflect a sincere, heartfelt birthday surprise from a girlfriend to her boyfriend.
+This project is not a traditional website.
 
-The emotional tone should feel genuine, warm, affectionate, and personal without becoming overly dramatic or excessively cheesy.
+This project is a digital experience designed to make the recipient feel as though they are opening a heartfelt handmade gift.
 
-The website should subtly convey that every section is part of a message written by Naila for Bevan.
+Every animation, transition, sound, typography, and interaction should contribute to creating an emotional journey from beginning to end.
 
-At the end of the final birthday message, include an elegant signature such as:
-
-With all my love,
-**Naila Hasna Diwandita** ❤️
-
-The signature should appear as the closing of the storytelling, making it clear that the entire website is a gift from Naila to Bevan.
+The final experience should feel elegant, intimate, memorable, and deeply personal.
 
 ---
 
-# Main Concept
+# Project Vision
 
-The website is NOT a portfolio.
-The website is NOT a game.
-The website is NOT a dashboard.
+Create an experience that cannot simply be described as "a birthday website."
 
-It is simply an interactive storytelling experience.
+Instead, it should feel like:
 
-The user scrolls (or presses Next) through several sections that gradually tell a story before reaching the birthday wishes.
+- receiving a carefully prepared present
+- opening a personal letter
+- reading a beautiful handmade storybook
+- ending with a heartfelt birthday letter
 
-Every section should feel like another page of a storybook.
+The visitor should forget they are browsing a website.
+
+They should feel like they are experiencing a story created exclusively for them.
 
 ---
 
-# Design Style
+# Recipient
 
-Theme:
+Recipient Name:
 
-- Soft romantic
-- Valentine's inspired
-- Birthday for someone special
-- Warm
-- Cute
-- Elegant
+**Bevan Fabian**
+
+Creator:
+
+**Naila Hasna Diwandita**
+
+Everything inside this project should represent a birthday gift from Naila to Bevan.
+
+---
+
+# Emotional Journey
+
+The user experience should gradually build emotion through the following stages:
+
+Curiosity
+
+↓
+
+Excitement
+
+↓
+
+Comfort
+
+↓
+
+Happiness
+
+↓
+
+Nostalgia
+
+↓
+
+Affection
+
+↓
+
+Emotional Birthday Wishes
+
+↓
+
+Warm Closing
+
+Every transition should help move the visitor naturally through these emotional stages.
+
+---
+
+# Overall Theme
+
+The atmosphere should be:
+
+- soft
+- romantic
+- warm
+- elegant
+- premium
+- calm
+- heartfelt
+
+The design is inspired by Valentine's aesthetics but adapted into a birthday gift.
+
+Avoid making the design childish or overly feminine.
+
+The website should feel mature, minimal, and timeless.
+
+---
+
+# Color Palette
+
+Primary colors:
+
+- Soft Pink
+- Rose Pink
+- White
+- Cream
+- Soft Peach
+
+Optional accent:
+
+- Light Lavender
+- Warm Gold
 
 Avoid:
 
 - Neon colors
-- Flashy animations
-- Heavy gradients everywhere
-- Childish appearance
-- Too many decorations
-- Overly saturated pink
-
-Use colors such as:
-
-- Soft pink
-- Rose pink
-- White
-- Cream
-- Light peach
-- Very light lavender (optional)
-
-The overall appearance should feel premium instead of overly cute.
-
----
-
-# Visual Feeling
-
-Imagine:
-
-A calm evening.
-
-Soft music.
-
-Floating petals.
-
-Gentle glowing particles.
-
-Rounded cards.
-
-Smooth transitions.
-
-Comfortable spacing.
-
-Lots of breathing room.
-
-Everything should feel peaceful.
+- Heavy gradients
+- High saturation
+- Dark aggressive colors
 
 ---
 
 # Typography
 
-Use elegant modern fonts.
+Use elegant modern typography.
 
-Possible combinations:
+Examples:
 
 - Poppins
 - Nunito
 - Quicksand
 
-Large headings.
+Headings should feel graceful.
 
-Readable body text.
-
-Good spacing.
-
----
-
-# Music
-
-The website must support background music.
-
-Requirements:
-
-- Music file should be stored locally inside the project.
-- I should only need to replace the audio file to change the music.
-- Audio should loop.
-- Volume should be comfortable (around 30-40% by default).
-- Include a floating Play/Pause button.
-- Do NOT autoplay immediately because browsers may block it.
-- Instead, politely ask the visitor to start the experience, then begin the music after interaction.
-
----
-
-# Storytelling Flow
-
-The website should contain several storytelling sections.
-
-Example progression:
-
-1. Welcome screen
-
-A beautiful opening screen inviting the visitor to begin.
-
-Example feeling:
-
-"There's something I want to tell you..."
-
-A Start button begins the experience.
-
----
-
-2. The Beginning
-
-Introduce the story slowly.
-
-The text should be editable later.
-
-No hardcoded names except Bevan Fabian.
-
-Keep this section emotionally warm.
-
----
-
-3. Memories
-
-A section for remembering happy moments.
-
-This section should contain several short paragraphs.
-
-Leave the content easy to edit.
-
----
-
-4. Appreciation
-
-Talk about why Bevan Fabian is special.
-
-Again, make the content editable.
-
----
-
-5. Looking Forward
-
-A hopeful section about the future.
-
-Positive.
-
-Comforting.
-
-Warm.
-
----
-
-6. Birthday Section (Final)
-
-This is the emotional climax of the experience.
-
-Display:
-
-# Happy Birthday
-## Bevan Fabian
-
-This section should feel elegant, emotional, and memorable.
-
-Include:
-
-- Larger typography
-- Gentle entrance animation
-- Floating hearts or petals
-- Soft glowing effects
-- Calm background music continuing from previous sections
-
-Below it, display the editable birthday message.
-
-At the bottom, end the storytelling with an elegant signature:
-
-With all my love,
-
-**Naila Hasna Diwandita** ❤️
-
-This signature represents the author of the website and should feel like the final page of a heartfelt handwritten letter.
-
----
-
-# Animations
-
-Use tasteful animations only.
-
-Examples:
-
-- fade in
-- slide up
-- floating hearts
-- floating petals
-- soft sparkles
-- smooth scrolling
-- parallax (very subtle)
-
-Avoid:
-
-- bouncing everywhere
-- spinning objects
-- excessive movement
-- distracting effects
-
-Animations should support the storytelling rather than distract from it.
+Body text should prioritize readability.
 
 ---
 
 # Background
 
-Use a soft background.
+Backgrounds should remain minimal.
 
-Ideas:
+Possible elements:
 
-- subtle gradient
+- soft glowing lights
+- floating petals
+- subtle hearts
 - blurred circles
-- floating particles
-- light decorative hearts
+- warm gradients
 
-Keep everything minimal.
-
----
-
-# Components
-
-The website should include:
-
-- Hero section
-- Story sections
-- Music control
-- Progress indicator (optional but elegant)
-- Final birthday section
-
-No login.
-
-No database.
-
-No backend.
-
-Everything is static.
+Nothing should distract from the story.
 
 ---
 
-# Responsiveness
+# User Experience Flow
 
-The website must look beautiful on:
+The experience should follow this sequence.
+
+---
+
+## Scene 1
+
+### Gift Box
+
+The visitor first sees a beautifully wrapped gift box placed at the center of the screen.
+
+A short sentence appears underneath.
+
+Example:
+
+"Someone prepared something special for you."
+
+A button allows the visitor to open the gift.
+
+Music has not started yet.
+
+---
+
+## Scene 2
+
+### Envelope
+
+Inside the gift is an elegant envelope.
+
+The envelope displays:
+
+To
+
+Bevan Fabian
+
+The envelope is sealed with a wax stamp.
+
+Clicking the envelope gently breaks the seal.
+
+The letter slowly rises.
+
+The envelope transforms into a beautiful hardcover book.
+
+---
+
+## Scene 3
+
+### Opening the Book
+
+The book appears closed.
+
+The cover should feel elegant.
+
+Possible title:
+
+"A Little Story"
+
+Subtitle:
+
+"For Bevan Fabian"
+
+A button appears.
+
+Open Book
+
+Once pressed:
+
+- book opens
+- music begins
+- reading experience starts
+
+---
+
+# Storytelling Experience
+
+This is the core of the project.
+
+The website should no longer use vertical scrolling as the primary interaction.
+
+Instead, the visitor reads page by page.
+
+Every story section occupies exactly one page.
+
+Each page contains only enough content to be comfortably read.
+
+Allow the visitor to appreciate every page individually.
+
+---
+
+# Book Layout
+
+Desktop:
+
+Display the book as two facing pages whenever appropriate.
+
+Mobile:
+
+Display one page while preserving the book aesthetic.
+
+The experience should remain immersive on every device.
+
+---
+
+# Navigation
+
+Do NOT use long scrolling.
+
+Use:
+
+- Next Page
+- Previous Page
+
+or elegant click areas.
+
+If possible, implement realistic page-turning animations.
+
+Animations should be smooth and subtle.
+
+---
+
+# Book Details
+
+The book should include realistic details.
+
+Examples:
+
+- page shadows
+- gentle paper texture
+- rounded corners
+- page numbers
+- elegant margins
+- realistic page spacing
+
+These details should remain subtle.
+
+---
+
+# Story Structure
+
+Suggested page order:
+
+Cover
+
+↓
+
+Introduction
+
+↓
+
+Story Page 1
+
+↓
+
+Story Page 2
+
+↓
+
+Story Page 3
+
+↓
+
+Memories
+
+↓
+
+Appreciation
+
+↓
+
+Future Wishes
+
+↓
+
+Birthday Chapter
+
+↓
+
+Personal Letter
+
+↓
+
+Ending
+
+---
+
+# Birthday Chapter
+
+This is the emotional climax.
+
+Display:
+
+Happy Birthday
+
+Bevan Fabian
+
+The typography should be large, elegant, and memorable.
+
+Decorations may include:
+
+- soft glow
+- floating petals
+- tiny hearts
+- gentle sparkles
+
+All effects should remain subtle.
+
+The birthday message should be editable through configuration.
+
+---
+
+# Personal Letter
+
+After the birthday page, display one final handwritten-style letter.
+
+This page should feel like the last page of a diary.
+
+End the letter with:
+
+With all my love,
+
+**Naila Hasna Diwandita ❤️**
+
+The signature should feel authentic and emotional.
+
+---
+
+# Closing Experience
+
+After the final page:
+
+The visitor turns one final page.
+
+A nearly blank page appears.
+
+A handwriting animation slowly writes:
+
+"One more thing..."
+
+Pause briefly.
+
+Then reveal:
+
+Happy Birthday,
+Bevan Fabian ❤️
+
+Pause again.
+
+Display:
+
+"Some stories never truly end.
+They simply become beautiful memories."
+
+The book slowly closes.
+
+The music gently fades.
+
+The experience ends peacefully.
+
+---
+
+# Music
+
+Music should:
+
+- come from local project files
+- be easy to replace
+- loop continuously
+- start only after user interaction
+- include play/pause control
+- use comfortable default volume
+
+---
+
+# Animations
+
+Animations should support storytelling.
+
+Preferred animations:
+
+- page flip
+- fade
+- gentle floating
+- slow glow
+- soft particle movement
+- handwriting animation
+- subtle scale transitions
+
+Avoid:
+
+- bouncing
+- spinning
+- flashy transitions
+
+---
+
+# Responsive Design
+
+Support:
 
 - Desktop
 - Tablet
 - Mobile
 
-Mobile experience is very important.
+Maintain the immersive reading experience across all devices.
+
+---
+
+# Accessibility
+
+Maintain readable contrast.
+
+Support keyboard navigation where possible.
+
+Respect reduced motion preferences.
 
 ---
 
@@ -305,75 +486,82 @@ Keep animations lightweight.
 
 Avoid unnecessary dependencies.
 
-Optimize for smooth scrolling.
+Prioritize smooth rendering.
 
 ---
 
-# Accessibility
+# Configuration System
 
-Maintain readable contrast.
+The following should be editable without modifying components:
 
-Buttons should have hover and focus states.
+- recipient name
+- creator name
+- story content
+- birthday message
+- music file
+- colors
+- book title
+- signature
+- page order
 
-Animations should respect reduced-motion preferences when possible.
-
----
-
-# Code Requirements
-
-Write clean and maintainable code.
-
-Organize components clearly.
-
-Separate reusable components.
-
-Keep all story text inside an easily editable file or object.
-
-Keep colors configurable.
-
-Keep music path configurable.
-
-Make future customization easy.
+Store these values inside dedicated configuration or data files.
 
 ---
 
-# Folder Structure (Preferred)
+# Folder Structure
+
+Organize the project cleanly.
+
+Suggested folders:
 
 assets/
-    audio/
-    images/
+
+audio/
+
+images/
 
 components/
 
-sections/
+book/
 
-styles/
+pages/
+
+animations/
 
 data/
 
-Inside `data`, store all story texts so they can be edited without touching component logic.
+config/
+
+hooks/
+
+styles/
 
 ---
 
-# Content Configuration
+# Code Quality
 
-Provide one configuration file containing:
+Write clean, modular, maintainable code.
 
-- website title
-- recipient name
-- music filename/path
-- story paragraphs
-- birthday message
-- signature
+Prefer reusable components.
 
-Changing this file should update the entire website.
+Avoid hardcoded content.
+
+Keep business logic separated from presentation.
+
+Document complex logic where necessary.
 
 ---
 
 # Final Goal
 
-When someone visits this website, they should feel like they are reading a beautiful digital story made especially for **Bevan Fabian**.
+The completed project should not feel like a website.
 
-The experience should feel calm, romantic, heartfelt, and memorable, ending with an elegant birthday message.
+It should feel like receiving a carefully crafted gift.
 
-Do not add unrelated features or change the concept. Stay faithful to this storytelling birthday experience.
+The visitor should finish the experience with the feeling that someone invested genuine time, care, and affection into creating something uniquely for them.
+
+Every design decision should reinforce that emotional experience.
+
+Do not introduce unrelated features or alter the core concept.
+
+Always prioritize emotional storytelling over visual complexity.

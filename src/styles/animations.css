@@ -57,6 +57,26 @@
   }
 }
 
+@keyframes giftFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Scroll-reveal: elements start hidden, .in-view triggers the animation */
 .reveal {
   opacity: 0;

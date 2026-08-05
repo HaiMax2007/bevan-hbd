@@ -5,13 +5,15 @@ const ICON_PAUSE =
 /**
  * Floating play/pause button backed by a looping <audio> element.
  * Never autoplays on its own — call `.start()` from within a user
- * interaction handler (e.g. the Welcome "Start" button) to begin playback.
+ * interaction handler (e.g. the cover's "Open the Book" button) to begin
+ * playback.
  */
 export function createMusicPlayer({ src, defaultVolume = 0.35 } = {}) {
   const audio = new Audio(src);
   audio.loop = true;
   audio.volume = defaultVolume;
   audio.preload = 'auto';
+  const baseVolume = defaultVolume;
 
   const button = document.createElement('button');
   button.type = 'button';
@@ -48,5 +50,33 @@ export function createMusicPlayer({ src, defaultVolume = 0.35 } = {}) {
     }
   });
 
-  return { element: button, audio, start: play };
+  /**
+   * Gently fades the music to silence over `duration` ms, for the book's
+   * closing sequence — the soundtrack doesn't cut off, it settles, the same
+   * way the last page of the book settles into place.
+   */
+  function fadeOut(duration = 1500) {
+    return new Promise((resolve) => {
+      if (audio.paused || audio.volume <= 0) {
+        resolve();
+        return;
+      }
+      const steps = 30;
+      const stepTime = duration / steps;
+      const startVolume = audio.volume;
+      let step = 0;
+      const interval = setInterval(() => {
+        step += 1;
+        audio.volume = Math.max(0, startVolume * (1 - step / steps));
+        if (step >= steps) {
+          clearInterval(interval);
+          pause();
+          audio.volume = baseVolume;
+          resolve();
+        }
+      }, stepTime);
+    });
+  }
+
+  return { element: button, audio, start: play, fadeOut };
 }

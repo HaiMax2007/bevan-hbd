@@ -22,6 +22,10 @@
   /* Typography */
   --font-heading: 'Quicksand', 'Nunito', sans-serif;
   --font-body: 'Poppins', 'Nunito', sans-serif;
+  /* Reserved for the handwritten voice: the envelope's address, the
+     Personal Letter chapter, and the closing sequence — so those three
+     moments read as "Naila's own handwriting" throughout the book. */
+  --font-script: 'Caveat', cursive;
 
   --fs-body: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);
   --fs-h2: clamp(1.75rem, 1.5vw + 1.5rem, 2.5rem);
@@ -45,4 +49,5 @@
   --radius-md: 1rem;
   --radius-lg: 1.75rem;
   --shadow-soft: 0 20px 60px -25px rgba(207, 138, 154, 0.45);
+  --shadow-page: 0 30px 80px -30px rgba(74, 55, 64, 0.35);
 }
