@@ -1,0 +1,48 @@
+:root {
+  /* Palette — soft romantic, warm, premium (per spec: avoid neon / oversaturated pink) */
+  --color-cream: #fdf6f0;
+  --color-peach: #fbe9e2;
+  --color-rose-soft: #f6d9de;
+  --color-rose: #e7a9b6;
+  --color-rose-deep: #cf8a9a;
+  --color-lavender: #efe7f5;
+  --color-white: #ffffff;
+
+  --color-bg: var(--color-cream);
+  --color-surface: var(--color-white);
+  --color-text: #4a3740;
+  /* Deeper than --color-rose-deep on purpose: both of these double as text
+     (on --color-cream) and as button labels (on themselves, in white), so
+     they're tuned to clear WCAG AA 4.5:1 in both directions rather than
+     matching the softer decorative palette used for backgrounds/shadows. */
+  --color-text-muted: #7a5c64;
+  --color-accent: #9c4f63;
+  --color-border: rgba(74, 55, 64, 0.1);
+
+  /* Typography */
+  --font-heading: 'Quicksand', 'Nunito', sans-serif;
+  --font-body: 'Poppins', 'Nunito', sans-serif;
+
+  --fs-body: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);
+  --fs-h2: clamp(1.75rem, 1.5vw + 1.5rem, 2.5rem);
+  --fs-h1: clamp(2.5rem, 4vw + 1.5rem, 4.5rem);
+  --fs-eyebrow: 0.85rem;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slow: 900ms;
+  --duration-medium: 500ms;
+  --duration-fast: 250ms;
+
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --shadow-soft: 0 20px 60px -25px rgba(207, 138, 154, 0.45);
+}

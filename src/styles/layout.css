@@ -1,0 +1,436 @@
+/* ---------- App shell ---------- */
+
+#app {
+  position: relative;
+  min-height: 100vh;
+}
+
+.app-scroll {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.section--peach {
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-peach) 100%);
+}
+
+.section--rose {
+  background: linear-gradient(180deg, var(--color-peach) 0%, var(--color-rose-soft) 100%);
+}
+
+.section--lavender {
+  background: linear-gradient(180deg, var(--color-rose-soft) 0%, var(--color-lavender) 100%);
+}
+
+.section__eyebrow {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: var(--fs-eyebrow);
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+}
+
+.section__title {
+  font-size: var(--fs-h2);
+}
+
+.section__content {
+  max-width: 42rem;
+  position: relative;
+  z-index: 2;
+}
+
+.section__content p {
+  font-size: var(--fs-body);
+  color: var(--color-text);
+}
+
+.section__media {
+  margin-top: var(--space-lg);
+  position: relative;
+  z-index: 2;
+}
+
+/* 'portrait' — round framed medallion (Beginning) */
+.section__media--portrait {
+  display: flex;
+  justify-content: center;
+}
+
+.section__media--portrait img,
+.section__media--portrait video {
+  width: 190px;
+  height: 190px;
+  max-width: 55vw;
+  max-height: 55vw;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 'cinematic' — one large single frame (Memories) */
+.section__media--cinematic {
+  display: flex;
+  justify-content: center;
+}
+
+.section__media--cinematic img,
+.section__media--cinematic video {
+  width: 100%;
+  max-width: 460px;
+  /* Fixed so the browser reserves the right space before the media loads —
+     without this, a video's height jumping in after its metadata arrives
+     can shift the whole page and drag scroll-snap to the wrong section. */
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  border: 6px solid var(--color-white);
+  box-shadow: var(--shadow-soft);
+  object-fit: cover;
+}
+
+/* 'tilted' — small captioned polaroid (Appreciation) */
+.section__media--tilted {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--color-white);
+  padding: 0.75rem 0.75rem 1.1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transform: rotate(-3deg);
+  transition: transform var(--duration-medium) var(--ease-soft);
+}
+
+.section__media--tilted:hover {
+  transform: rotate(0);
+}
+
+.section__media--tilted img,
+.section__media--tilted video {
+  width: 200px;
+  max-width: 55vw;
+  aspect-ratio: 1 / 1;
+  border-radius: calc(var(--radius-md) - 0.4rem);
+  display: block;
+  object-fit: cover;
+}
+
+.section__media--tilted figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.section-next {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.section-next:hover {
+  color: var(--color-accent);
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.section-next__arrow {
+  font-size: 1.1rem;
+  animation: gentleGlow 2.4s ease-in-out infinite;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: var(--font-heading);
+  transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft), background var(--duration-fast);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 50px -20px rgba(207, 138, 154, 0.6);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  background: var(--color-surface);
+  transform: translateY(-2px);
+}
+
+/* ---------- Welcome overlay ---------- */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-lg);
+  background: radial-gradient(circle at 50% 30%, var(--color-peach) 0%, var(--color-cream) 70%);
+  transition: opacity var(--duration-slow) var(--ease-soft), visibility var(--duration-slow);
+}
+
+.welcome.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome__eyebrow {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: var(--fs-eyebrow);
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.welcome__heading {
+  font-size: var(--fs-h1);
+  max-width: 20ch;
+  margin-bottom: var(--space-sm);
+}
+
+.welcome__subtext {
+  color: var(--color-text-muted);
+  max-width: 34ch;
+  margin-bottom: var(--space-lg);
+}
+
+/* ---------- Birthday finale ---------- */
+
+.section--birthday {
+  background: linear-gradient(180deg, var(--color-lavender) 0%, var(--color-rose-soft) 55%, var(--color-peach) 100%);
+}
+
+.birthday__glow {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(60vw, 640px);
+  height: min(60vw, 640px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 169, 182, 0.55) 0%, rgba(239, 231, 245, 0) 70%);
+  filter: blur(10px);
+  z-index: 0;
+  animation: gentleGlow 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.birthday__eyebrow {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem);
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.birthday__name {
+  font-size: var(--fs-h1);
+  color: var(--color-accent);
+  margin-top: 0;
+  position: relative;
+  display: inline-block;
+}
+
+.birthday__message p {
+  font-size: 1.15rem;
+}
+
+.birthday__video {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin: var(--space-md) auto 0;
+  border-radius: var(--radius-lg);
+  border: 6px solid var(--color-white);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  z-index: 2;
+}
+
+.birthday__signature {
+  margin-top: var(--space-xl);
+  font-family: var(--font-heading);
+}
+
+.birthday__signature-line {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.birthday__signature-name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* ---------- Progress indicator ---------- */
+
+.progress-nav {
+  position: fixed;
+  right: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  z-index: 60;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(74, 55, 64, 0.18);
+  transition: background var(--duration-fast) ease, transform var(--duration-fast) ease;
+  padding: 0;
+}
+
+.progress-dot.is-active {
+  background: var(--color-accent);
+  transform: scale(1.4);
+}
+
+.progress-dot:hover {
+  background: var(--color-rose-deep);
+}
+
+@media (max-width: 640px) {
+  .progress-nav {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: var(--space-sm);
+    transform: translateX(-50%);
+    flex-direction: row;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .progress-dot.is-active {
+    transform: scale(1.3);
+  }
+}
+
+/* ---------- Music toggle ---------- */
+
+.music-toggle {
+  position: fixed;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 70;
+  transition: transform var(--duration-fast) var(--ease-soft);
+}
+
+.music-toggle:hover {
+  transform: scale(1.06);
+}
+
+.music-toggle.is-playing {
+  animation: softPulse 2.6s ease-in-out infinite;
+}
+
+.music-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .music-toggle {
+    bottom: calc(var(--space-md) + 3.2rem);
+  }
+}
+
+/* ---------- Particles ---------- */
+
+.particles-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -5%;
+  left: var(--x, 50%);
+  font-size: var(--size, 1.4rem);
+  color: var(--particle-color, var(--color-rose));
+  animation: floatParticle var(--duration, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.particles-layer--local {
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particles-layer {
+    display: none;
+  }
+}
